@@ -1,0 +1,98 @@
+/* Paleta de colores y fondo */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #f4f7f6; /* Gris muy clarito/azulado */
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Navbar tipo cristal (Dark) */
+.bg-glass {
+    background: rgba(33, 37, 41, 0.95);
+    backdrop-filter: blur(10px);
+}
+
+/* Tarjetas tipo cristal (Light) */
+.glass-card {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Estilo de los Tabs (Pills) */
+.custom-tab {
+    color: #6c757d;
+    border-radius: 50px !important;
+    margin: 0 5px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+.custom-tab:hover {
+    background-color: #e9ecef;
+}
+.custom-tab.active {
+    background-color: #0d6efd !important;
+    color: white !important;
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+}
+
+/* Switches de Bootstrap personalizados */
+.form-switch .form-check-input:checked {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+}
+
+/* =========================================
+   ANIMACIONES Y TRANSICIONES (LO IMPORTANTE)
+   ========================================= */
+
+/* Animación de entrada para los resultados */
+.animated-result {
+    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Efecto hover en la tarjeta de resultados */
+.hover-scale {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.hover-scale:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Avatar de artista */
+.avatar-img {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border: 4px solid #fff;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Info badges */
+.info-badge {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    transition: all 0.2s;
+}
+.info-badge:hover {
+    background: #e9ecef;
+}

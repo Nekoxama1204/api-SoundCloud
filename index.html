@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundCloud Scraper API</title>
+    <link rel="icon" type="image/png" href="img/icon.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-surface">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-glass shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#"><i class="bi bi-music-note-beamed text-primary"></i> SoundCloud API Explorer</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <ul class="nav nav-pills justify-content-center mb-4" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link custom-tab active" id="artist-tab" data-bs-toggle="tab" data-bs-target="#artist" type="button" role="tab">👤 Artista</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link custom-tab" id="track-tab" data-bs-toggle="tab" data-bs-target="#track" type="button" role="tab">🎧 Canción</button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="myTabContent">
+            
+            <div class="tab-pane fade show active" id="artist" role="tabpanel">
+                <div class="glass-card p-4">
+                    <form id="artist-form">
+                        <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+                            <h4 class="mb-0 fw-bold text-dark">Información del Artista</h4>
+                            <button class="btn btn-outline-primary btn-sm rounded-pill px-3" type="button" data-bs-toggle="collapse" data-bs-target="#filtrosArtista">
+                                <i class="bi bi-sliders"></i> Filtros
+                            </button>
+                        </div>
+
+                        <div class="collapse mb-4" id="filtrosArtista">
+                            <div class="card card-body border-0 bg-light shadow-sm rounded-4">
+                                <p class="mb-2 fw-bold text-muted small text-uppercase">Selecciona los datos a mostrar:</p>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <div class="form-check form-switch"><input class="form-check-input artist-cb" type="checkbox" id="cba-foto" value="foto" checked><label class="form-check-label" for="cba-foto">Foto de Perfil</label></div>
+                                    <div class="form-check form-switch"><input class="form-check-input artist-cb" type="checkbox" id="cba-ciudad" value="ciudad" checked><label class="form-check-label" for="cba-ciudad">Ciudad</label></div>
+                                    <div class="form-check form-switch"><input class="form-check-input artist-cb" type="checkbox" id="cba-pais" value="pais" checked><label class="form-check-label" for="cba-pais">País</label></div>
+                                    <div class="form-check form-switch"><input class="form-check-input artist-cb" type="checkbox" id="cba-seguidores" value="seguidores" checked><label class="form-check-label" for="cba-seguidores">Seguidores</label></div>
+                                    <div class="form-check form-switch"><input class="form-check-input artist-cb" type="checkbox" id="cba-pistas" value="pistas" checked><label class="form-check-label" for="cba-pistas">Pistas Totales</label></div>
+                                    <div class="form-check form-switch"><input class="form-check-input artist-cb" type="checkbox" id="cba-playlists" value="playlists"><label class="form-check-label" for="cba-playlists">Playlists</label></div>
+                                    <div class="form-check form-switch"><input class="form-check-input artist-cb" type="checkbox" id="cba-likes" value="likes"><label class="form-check-label" for="cba-likes">Me Gustas (dados)</label></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="artist-input" class="form-label text-muted">Nombre de usuario (Username)</label>
+                            <div class="input-group input-group-lg shadow-sm rounded-4 overflow-hidden">
+                                <span class="input-group-text bg-white border-0 text-muted">soundcloud.com/</span>
+                                <input type="text" id="artist-input" class="form-control border-0" placeholder="Ej: nsqk" required>
+                                <button type="submit" class="btn btn-primary px-4 fw-bold">Buscar</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="track" role="tabpanel">
+                <div class="glass-card p-4">
+                    <form id="track-form">
+                        <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-2">
+                            <h4 class="mb-0 fw-bold text-dark">Detalles de la Canción</h4>
+                            <button class="btn btn-outline-primary btn-sm rounded-pill px-3" type="button" data-bs-toggle="collapse" data-bs-target="#filtrosTrack">
+                                <i class="bi bi-sliders"></i> Filtros
+                            </button>
+                        </div>
+
+                        <div class="collapse mb-4" id="filtrosTrack">
+                            <div class="card card-body border-0 bg-light shadow-sm rounded-4">
+                                <p class="mb-2 fw-bold text-muted small text-uppercase">Datos a mostrar:</p>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <div class="form-check form-switch"><input class="form-check-input track-cb" type="checkbox" id="cbt-portada" value="portada" checked><label class="form-check-label" for="cbt-portada">Portada</label></div>
+                                    <div class="form-check form-switch"><input class="form-check-input track-cb" type="checkbox" id="cbt-autor" value="autor" checked><label class="form-check-label" for="cbt-autor">Autor</label></div>
+                                    <div class="form-check form-switch"><input class="form-check-input track-cb" type="checkbox" id="cbt-genero" value="genero" checked><label class="form-check-label" for="cbt-genero">Género</label></div>
+                                    <div class="form-check form-switch"><input class="form-check-input track-cb" type="checkbox" id="cbt-repros" value="reproducciones" checked><label class="form-check-label" for="cbt-repros">Reproducciones</label></div>
+                                    <div class="form-check form-switch"><input class="form-check-input track-cb" type="checkbox" id="cbt-likes" value="likes"><label class="form-check-label" for="cbt-likes">Me Gusta</label></div>
+                                    <div class="form-check form-switch"><input class="form-check-input track-cb" type="checkbox" id="cbt-duracion" value="duracion"><label class="form-check-label" for="cbt-duracion">Duración</label></div>
+                                    <div class="form-check form-switch"><input class="form-check-input track-cb" type="checkbox" id="cbt-player" value="player" checked><label class="form-check-label text-success fw-bold" for="cbt-player"><i class="bi bi-play-circle"></i> Reproductor</label></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label class="form-label text-muted">Usuario del Artista</label>
+                                <input type="text" id="track-artist-input" class="form-control form-control-lg bg-light border-0 shadow-sm" placeholder="Ej: chloeburbank" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-muted">Nombre de la Pista (URL)</label>
+                                <input type="text" id="track-name-input" class="form-control form-control-lg bg-light border-0 shadow-sm" placeholder="Ej: worldstarmoney" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-lg d-block w-100 rounded-4 fw-bold shadow">Buscar Canción <i class="bi bi-search"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="results-container" class="mt-5 mb-5 pb-5"></div>
+
+    </div>
+
+    <footer class="bg-dark text-white py-4 mt-auto">
+        <div class="container text-center">
+            <h5 class="fw-bold mb-3 text-uppercase tracking-wide">Gael Quiroz Bautista</h5>
+            <div class="row justify-content-center g-3 text-muted small mb-3">
+                <div class="col-auto">
+                    <i class="bi bi-person-vcard text-primary me-1"></i> Matrícula: <span class="text-light fw-semibold">22200761</span>
+                </div>
+                <div class="col-auto">
+                    <i class="bi bi-laptop text-primary me-1"></i> Ingeniería en Sistemas Computacionales
+                </div>
+                <div class="col-auto">
+                    <i class="bi bi-building text-primary me-1"></i> TecNM Campus Pachuca
+                </div>
+                <div class="col-auto">
+                    <i class="bi bi-geo-alt-fill text-primary me-1"></i> Pachuca, Hidalgo, México
+                </div>
+            </div>
+            <div class="border-top border-secondary pt-3 text-muted small">
+                &copy; 2026 Desarrollo de Aplicaciones Web. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
