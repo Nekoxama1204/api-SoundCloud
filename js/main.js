@@ -7,7 +7,10 @@ const ui = new UI();
 // ARTISTA
 document.getElementById('artist-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const username = document.getElementById('artist-input').value.trim();
+    
+    // Obtenemos el texto, lo pasamos a minúsculas y cambiamos espacios por guiones
+    let rawUsername = document.getElementById('artist-input').value.trim();
+    const username = rawUsername.toLowerCase().replace(/\s+/g, '-');
     
     // Recolectar checkboxes del artista
     const checkboxes = document.querySelectorAll('.artist-cb:checked');
@@ -18,15 +21,21 @@ document.getElementById('artist-form').addEventListener('submit', async (e) => {
         const artistData = await api.getArtistInfo(username);
         ui.renderArtistProfile(artistData, prefs);
     } catch (error) {
-        ui.showError("Hubo un error al obtener la información del artista.");
+        ui.showError("Hubo un error al obtener la información del artista. Verifica que el nombre sea correcto.");
     }
 });
 
 // CANCIÓN
 document.getElementById('track-form').addEventListener('submit', async (e) => {
     e.preventDefault();
-    const artist = document.getElementById('track-artist-input').value.trim();
-    const track = document.getElementById('track-name-input').value.trim();
+    
+    // Aplicamos el formato de minúsculas y guiones también aquí
+    let rawArtist = document.getElementById('track-artist-input').value.trim();
+    const artist = rawArtist.toLowerCase().replace(/\s+/g, '-');
+    
+    let rawTrack = document.getElementById('track-name-input').value.trim();
+    const track = rawTrack.toLowerCase().replace(/\s+/g, '-');
+    
     const fullUrl = `https://soundcloud.com/${artist}/${track}`;
     
     // Recolectar checkboxes del track
