@@ -1,7 +1,4 @@
-¡Claro! Aquí tienes el contenido completo para tu archivo `README.md` consolidado, incluyendo la descripción del proyecto, la estructura, la conclusión técnica y tus datos personales al final.
-
-```markdown
-# 🎧 SoundCloud API Explorer
+## 🎧 SoundCloud API Explorer
 
 Este proyecto es una aplicación web del lado del cliente que interactúa con la API de SoundCloud Scraper para consultar información detallada de artistas y canciones. La interfaz permite filtrar datos específicos y ofrece una experiencia de usuario moderna con reproducción integrada.
 
@@ -44,4 +41,4 @@ En esta actividad logré comprender mejor el proceso para conectar una aplicaci�
 * **Institución:** Tecnológico Nacional de México (TecNM) Campus Pachuca
 * **Materia:** Desarrollo de Aplicaciones Web
 * **Ubicación:** Pachuca, Hidalgo, México
-```
+
